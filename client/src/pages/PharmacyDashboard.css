@@ -1,0 +1,1092 @@
+/* --- FUNDAMENTAL LAYOUT --- */
+/* html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%; /* Make html and body fill the viewport */
+  /* overflow: hidden; Prevent scrollbars on html/body if .pharma-dashboard handles it */
+/* } */ 
+
+.pharma-dashboard {
+  display: flex;
+  height: 100vh; /* Ensure the main container always takes full viewport height */
+  background-color: #f0f2f5;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  /* overflow-x: hidden; If you want to prevent horizontal scroll for the whole dashboard */
+}
+
+/* Sidebar Styles */
+.pharma-sidebar {
+  width: 250px; /* Crucial: Fixed width */
+  background-color: #2c3e50; /* Darker blue-grey */
+  color: #ecf0f1;
+  padding: 20px 0;
+  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  position: sticky; /* Make sidebar sticky */
+  top: 0; /* Stick to the top */
+  height: 100vh; /* Full height */
+  overflow-y: auto; /* Enable scrolling if content overflows */
+  flex-shrink: 0; /* IMPORTANT: Prevent sidebar from shrinking below its 'width' */
+}
+
+.pharma-sidebar-content {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.pharma-sidebar-title {
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: #ecf0f1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.pharma-sidebar-title .pharma-icon {
+  font-size: 2rem;
+  color: #1abc9c; /* Teal */
+}
+
+.pharma-tabs-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 15px;
+}
+
+.pharma-tab-item {
+  display: flex;
+  align-items: center;
+  padding: 12px 15px;
+  border-radius: 8px;
+  color: #bdc3c7;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 1.05rem;
+}
+
+.pharma-tab-item:hover {
+  background-color: #34495e; /* Slightly lighter dark blue-grey */
+  color: #ecf0f1;
+}
+
+.pharma-tab-item.pharma-active {
+  background-color: #3498db; /* Bright blue */
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.pharma-tab-item .pharma-icon {
+  margin-right: 12px;
+  font-size: 1.3rem;
+}
+
+/* Main Content Styles */
+.pharma-main-content {
+  flex-grow: 1; /* Allows main content to take remaining horizontal space */
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto; /* Allows the content inside the main area to scroll independently */
+  /* If content might push beyond min-width, consider: */
+  /* min-width: 0; */
+}
+
+/* Header Styles */
+.pharma-header {
+  background-color: #ffffff;
+  padding: 15px 30px;
+  border-bottom: 1px solid #e0e0e0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  position: sticky; /* Make header sticky */
+  top: 0; /* Stick to the top */
+  z-index: 1000; /* Ensure it's above other content */
+}
+
+.pharma-header h3 {
+  margin: 0;
+  color: #333;
+  font-size: 1.7rem;
+  font-weight: 600;
+}
+
+.pharma-header-controls {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.pharma-search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.pharma-search-box input {
+  padding: 8px 12px 8px 40px; /* Add left padding for icon */
+  border: 1px solid #ddd;
+  border-radius: 20px;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+.pharma-search-box input:focus {
+  border-color: #3498db;
+}
+
+.pharma-search-box .pharma-search-icon {
+  position: absolute;
+  left: 15px;
+  color: #777;
+  font-size: 1.1rem;
+}
+
+.pharma-dropdown {
+  position: relative;
+}
+
+.pharma-dropdown-toggle {
+  background-color: transparent;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1rem;
+  color: #555;
+  transition: background-color 0.3s ease;
+}
+
+.pharma-dropdown-toggle:hover {
+  background-color: #f0f0f0;
+}
+
+.pharma-dropdown-toggle .pharma-icon {
+  font-size: 1.4rem;
+  color: #3498db;
+}
+
+.pharma-dropdown-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  min-width: 180px;
+  z-index: 10;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: all 0.2s ease-out;
+}
+
+.pharma-dropdown:hover .pharma-dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.pharma-dropdown-menu a {
+  display: flex;
+  align-items: center;
+  padding: 10px 15px;
+  color: #555;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.pharma-dropdown-menu a:hover {
+  background-color: #f2f2f2;
+  color: #333;
+}
+
+.pharma-dropdown-menu a .pharma-icon {
+  margin-right: 10px;
+  font-size: 1.1rem;
+  color: #777;
+}
+
+.pharma-divider {
+  height: 1px;
+  background-color: #eee;
+  margin: 8px 0;
+}
+
+/* Tab Content Styles */
+.pharma-tab-content {
+  padding: 30px;
+  flex-grow: 1; /* Allow tab content to grow and fill available vertical space */
+  /* No overflow-y here if .pharma-main-content already handles it */
+}
+
+/* General Card Styles */
+.pharma-card {
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  margin-bottom: 25px;
+  overflow: hidden; /* Ensures borders on table don't spill */
+}
+
+.pharma-card-header {
+  padding: 18px 25px;
+  border-bottom: 1px solid #eee;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #fcfcfc;
+}
+
+.pharma-card-header h5 {
+  margin: 0;
+  font-size: 1.3rem;
+  color: #333;
+  font-weight: 600;
+}
+
+.pharma-card-body {
+  padding: 25px;
+}
+
+/* Stats Cards */
+.pharma-stats-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  margin-bottom: 30px;
+}
+
+.pharma-stat-card {
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  padding: 20px 25px;
+}
+
+.pharma-stat-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.pharma-stat-content h6 {
+  margin: 0 0 5px 0;
+  font-size: 1rem;
+  color: #6c757d;
+  font-weight: 500;
+}
+
+.pharma-stat-content h3 {
+  margin: 0;
+  font-size: 2.2rem;
+  color: #333;
+  font-weight: 700;
+}
+
+.pharma-stat-content p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #999;
+}
+
+.pharma-icon-bg {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.pharma-icon-bg .pharma-icon {
+  font-size: 2rem;
+  color: #fff;
+}
+
+.pharma-icon-bg.pharma-primary { background-color: #3498db; }
+.pharma-icon-bg.pharma-warning { background-color: #f39c12; }
+.pharma-icon-bg.pharma-danger { background-color: #e74c3c; }
+
+/* Content Rows for Dashboard Layout */
+.pharma-content-row {
+  display: flex;
+  gap: 25px;
+}
+
+.pharma-main-panel {
+  flex: 3;
+}
+
+.pharma-side-panel {
+  flex: 1;
+}
+
+/* Data Table Styles */
+.pharma-data-table {
+  width: 100%;
+  border-collapse: separate; /* Use separate to allow border-radius on cells */
+  border-spacing: 0;
+  font-size: 0.95rem;
+  margin-top: 15px;
+}
+
+.pharma-data-table th,
+.pharma-data-table td {
+  padding: 14px 20px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+}
+
+.pharma-data-table th {
+  background-color: #f8f9fa;
+  color: #555;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+}
+
+.pharma-data-table tbody tr:hover {
+  background-color: #f5f5f5;
+}
+
+.pharma-data-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Table specific styling for different drug statuses */
+.pharma-data-table tr.recalled {
+  background-color: #fcebeb; /* Light red */
+}
+
+.pharma-data-table tr.expired {
+  background-color: #fff3cd; /* Light yellow */
+}
+
+/* Badges */
+.pharma-badge {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 5px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.pharma-badge.pharma-success { background-color: #28a745; }
+.pharma-badge.pharma-danger { background-color: #dc3545; }
+.pharma-badge.pharma-warning { background-color: #ffc107; color: #333;}
+.pharma-badge.pharma-info { background-color: #17a2b8; }
+.pharma-badge.pharma-secondary { background-color: #6c757d; }
+.pharma-badge.pharma-light { background-color: #f8f9fa; color: #333; border: 1px solid #ddd;}
+
+
+/* Button Styles */
+.pharma-btn {
+  padding: 8px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  text-decoration: none;
+  border: 1px solid transparent;
+}
+
+.pharma-btn-primary {
+  background-color: #3498db;
+  color: #fff;
+  border-color: #3498db;
+}
+
+.pharma-btn-primary:hover {
+  background-color: #2188da;
+  border-color: #2188da;
+}
+
+.pharma-btn-success {
+  background-color: #28a745;
+  color: #fff;
+  border-color: #28a745;
+}
+
+.pharma-btn-success:hover {
+  background-color: #218838;
+  border-color: #218838;
+}
+
+.pharma-btn-danger {
+  background-color: #dc3545;
+  color: #fff;
+  border-color: #dc3545;
+}
+
+.pharma-btn-danger:hover {
+  background-color: #c82333;
+  border-color: #c82333;
+}
+
+.pharma-btn-warning {
+  background-color: #ffc107;
+  color: #333;
+  border-color: #ffc107;
+}
+
+.pharma-btn-warning:hover {
+  background-color: #e0a800;
+  border-color: #e0a800;
+}
+
+.pharma-btn-outline {
+  background-color: transparent;
+  color: #3498db;
+  border: 1px solid #3498db;
+}
+
+.pharma-btn-outline:hover {
+  background-color: #eaf6fd;
+}
+
+.pharma-btn-sm {
+  padding: 6px 12px;
+  font-size: 0.8rem;
+}
+
+.pharma-btn-icon {
+  background: none;
+  border: none;
+  color: #666;
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 5px;
+  border-radius: 5px;
+  transition: all 0.2s ease;
+}
+
+.pharma-btn-icon:hover {
+  background-color: #f0f0f0;
+  color: #333;
+}
+
+/* Form Controls */
+.pharma-controls {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.pharma-scan-controls {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.pharma-input-group {
+  display: flex;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.pharma-input-group input {
+  border: none;
+  padding: 8px 12px;
+  outline: none;
+  font-size: 0.95rem;
+  flex-grow: 1;
+}
+
+.pharma-input-group .pharma-btn-primary {
+  border-radius: 0;
+  border-left: 1px solid #3498db;
+}
+
+.pharma-input-group .pharma-btn-primary .pharma-icon {
+  margin-right: 0;
+}
+
+/* Barcode Scanner */
+.pharma-scanner-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  padding: 20px;
+  background-color: #fcfcfc;
+  border-top: 1px solid #eee;
+  border-bottom: 1px solid #eee;
+  margin-bottom: 25px;
+}
+
+.pharma-scanner {
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background-color: #000;
+}
+
+.pharma-scan-button {
+  width: auto;
+  min-width: 180px;
+}
+
+/* Scanned Drug Display */
+.pharma-scanned-drug {
+  border-radius: 12px;
+  padding: 20px 25px;
+  margin-bottom: 25px;
+  background-color: #f9f9f9;
+  border: 1px solid #eee;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.pharma-scanned-drug.recalled { border-color: #dc3545; background-color: #fef4f4; }
+.pharma-scanned-drug.expired { border-color: #ffc107; background-color: #fffcf2; }
+.pharma-scanned-drug.in_stock { border-color: #28a745; background-color: #f2fcf4; }
+
+.pharma-scanned-drug-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.pharma-scanned-drug-header h5 {
+  margin: 0;
+  font-size: 1.4rem;
+  color: #333;
+}
+
+.pharma-close-btn {
+  font-size: 1.8rem;
+  color: #aaa;
+}
+
+.pharma-scanned-drug-details p {
+  margin: 8px 0;
+  font-size: 0.95rem;
+  color: #555;
+}
+
+.pharma-scanned-drug-details strong {
+  color: #333;
+}
+
+.pharma-scanned-drug-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.pharma-alert {
+  padding: 12px 15px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 15px;
+  font-size: 0.95rem;
+  border: 1px solid transparent;
+}
+
+.pharma-alert.pharma-danger {
+  background-color: #fdd;
+  color: #c00;
+  border-color: #fbc;
+}
+
+.pharma-alert.pharma-warning {
+  background-color: #fff7e6;
+  color: #b37400;
+  border-color: #ffe0b3;
+}
+
+.pharma-alert.pharma-info {
+  background-color: #e6f7ff;
+  color: #0069c2;
+  border-color: #b3e0ff;
+}
+
+.pharma-alert .pharma-icon {
+  font-size: 1.3rem;
+}
+
+/* Barcode span styling */
+.pharma-barcode {
+  font-family: 'Courier New', Courier, monospace;
+  background-color: #e9ecef;
+  padding: 3px 8px;
+  border-radius: 5px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  white-space: nowrap; /* Prevent barcode from wrapping */
+}
+
+.pharma-barcode:hover {
+  background-color: #dee2e6;
+}
+
+/* Shipments Tab */
+.pharma-shipments-tab .pharma-card-body {
+  overflow-x: auto; /* Enable horizontal scrolling for table */
+}
+
+.pharma-loading, .pharma-no-data {
+  text-align: center;
+  padding: 30px;
+  color: #666;
+  font-size: 1.1rem;
+}
+
+.pharma-shipment-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 5px;
+}
+
+/* Shipment Details Modal (from previous code) */
+.pharmacy-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1050; /* Higher than sticky header */
+}
+
+.pharmacy-modal-dialog {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  max-width: 800px;
+  width: 90%;
+  max-height: 90vh; /* Limit modal height */
+  overflow-y: auto; /* Enable scrolling within modal */
+  display: flex;
+  flex-direction: column;
+}
+
+.pharmacy-modal-content {
+  border: none; /* Remove default bootstrap modal border */
+  border-radius: 12px;
+  /* overflow: hidden; */
+}
+
+.modal-header {
+  padding: 15px 20px;
+  border-bottom: 1px solid #eee;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-title {
+  font-size: 1.5rem;
+  color: #333;
+  margin: 0;
+}
+
+.modal-body {
+  padding: 20px 25px;
+}
+
+.modal-footer {
+  padding: 15px 20px;
+  border-top: 1px solid #eee;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.pharma-shipment-details {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.pharma-shipment-info {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+  background-color: #f9f9f9;
+  padding: 15px;
+  border-radius: 8px;
+  border: 1px solid #eee;
+}
+
+.pharma-shipment-info strong {
+  color: #333;
+}
+
+.pharma-shipment-drugs h5,
+.pharma-shipment-timeline h5 {
+  margin-top: 0;
+  margin-bottom: 15px;
+  color: #333;
+  font-size: 1.2rem;
+}
+
+.pharma-timeline {
+  position: relative;
+  padding-left: 30px;
+}
+
+.pharma-timeline::before {
+  content: '';
+  position: absolute;
+  left: 10px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background-color: #ddd;
+}
+
+.pharma-timeline-event {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.pharma-timeline-dot {
+  position: absolute;
+  left: -20px; /* Adjust based on line position */
+  top: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: #3498db;
+  border: 2px solid #fff;
+  z-index: 1;
+}
+
+.pharma-timeline-content {
+  background-color: #fefefe;
+  border: 1px solid #eee;
+  padding: 10px 15px;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.pharma-timeline-content h6 {
+  margin-top: 0;
+  margin-bottom: 5px;
+  font-size: 1rem;
+  color: #3498db;
+}
+
+.pharma-timeline-content p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+/* Toast Notification */
+.pharma-toast {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1060; /* Higher than modal */
+  min-width: 250px;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  animation: slideIn 0.3s forwards;
+  padding: 15px 20px;
+  font-size: 1rem;
+  color: #333;
+  border: 1px solid #eee;
+}
+
+.pharma-toast-success {
+  background-color: #d4edda;
+  color: #155724;
+  border-color: #c3e6cb;
+}
+
+.pharma-toast-danger {
+  background-color: #f8d7da;
+  color: #721c24;
+  border-color: #f5c6cb;
+}
+
+.pharma-toast-warning {
+  background-color: #fff3cd;
+  color: #856404;
+  border-color: #ffeeba;
+}
+
+@keyframes slideIn {
+  from {
+    right: -300px;
+    opacity: 0;
+  }
+  to {
+    right: 20px;
+    opacity: 1;
+  }
+}
+
+/* Analytics Tab */
+.pharma-analytics-tab {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.pharma-analytics-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 25px;
+}
+
+.pharma-chart-card .pharma-card-body {
+  height: 350px; /* Fixed height for charts */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Analytics Stats Grid */
+.pharma-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 20px;
+}
+
+.pharma-stat-item {
+  background-color: #fcfcfc;
+  border: 1px solid #eee;
+  border-radius: 10px;
+  padding: 15px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.pharma-stat-value {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 5px;
+}
+
+.pharma-stat-label {
+  font-size: 0.9rem;
+  color: #6c757d;
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+
+.pharma-stat-icon {
+  position: absolute;
+  bottom: -15px;
+  right: -15px;
+  font-size: 3rem;
+  opacity: 0.15;
+}
+
+.pharma-stat-icon .pharma-icon.pharma-primary { color: #3498db; }
+.pharma-stat-icon .pharma-icon.pharma-success { color: #28a745; }
+.pharma-stat-icon .pharma-icon.pharma-warning { color: #ffc107; }
+.pharma-stat-icon .pharma-icon.pharma-danger { color: #dc3545; }
+.phma-stat-icon .pharma-icon.pharma-info { color: #17a2b8; }
+.pharma-stat-icon .pharma-icon.pharma-secondary { color: #6c757d; }
+
+
+/* Responsive Adjustments */
+@media (max-width: 992px) {
+  .pharma-sidebar {
+    width: 200px;
+  }
+
+  .pharma-header h3 {
+    font-size: 1.5rem;
+  }
+
+  .pharma-tab-content {
+    padding: 20px;
+  }
+
+  .pharma-content-row {
+    flex-direction: column;
+  }
+
+  .pharma-analytics-row {
+    grid-template-columns: 1fr; /* Stack charts on smaller screens */
+  }
+}
+
+@media (max-width: 768px) {
+  .pharma-dashboard {
+    flex-direction: column;
+  }
+
+  .pharma-sidebar {
+    width: 100%;
+    height: auto;
+    position: relative; /* Remove sticky on mobile for better flow */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  }
+
+  .pharma-sidebar-content {
+    flex-direction: row;
+    overflow-x: auto; /* Allow horizontal scrolling for tabs */
+    -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
+    padding-bottom: 10px;
+  }
+
+  .pharma-tabs-container {
+    flex-direction: row;
+    white-space: nowrap; /* Prevent tabs from wrapping */
+    padding: 0 10px;
+  }
+
+  .pharma-tab-item {
+    flex-shrink: 0; /* Prevent items from shrinking */
+    padding: 10px 15px;
+  }
+
+  .pharma-sidebar-title {
+    display: none; /* Hide title on very small screens */
+  }
+
+  .pharma-header {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 15px 20px;
+    position: relative; /* Remove sticky on mobile */
+  }
+
+  .pharma-header-controls {
+    width: 100%;
+    justify-content: space-between;
+    margin-top: 15px;
+  }
+
+  .pharma-search-box {
+    flex-grow: 1;
+  }
+
+  .pharma-dropdown {
+    position: static;
+  }
+
+  .pharma-dropdown-menu {
+    position: absolute;
+    top: auto;
+    right: 15px;
+    left: auto;
+    transform: translateY(0);
+    margin-top: 10px;
+  }
+
+  .pharma-stats-row {
+    grid-template-columns: 1fr;
+  }
+
+  .pharma-card-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .pharma-controls {
+    flex-direction: column;
+    width: 100%;
+    align-items: stretch;
+  }
+
+  .pharma-input-group {
+    width: 100%;
+  }
+
+  .pharma-scan-controls {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .pharma-btn-primary, .pharma-btn-outline {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .pharma-data-table {
+    min-width: 600px; /* Ensure table content is readable */
+  }
+
+  .pharma-shipment-info {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Existing styles */
+
+/* ... (your existing CSS) ... */
+
+/* Styles for the Stock Planner Tab container */
+.pharma-stock-planner-tab {
+  /* Set a maximum width for the container */
+  max-width: 1200px; /* Adjust as needed */
+  margin: 0 auto; /* Center the container */
+  padding: 20px; /* Add some padding around the component */
+  background-color: #ffffff; /* White background for the planner */
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  height: calc(100vh - 180px); /* Calculate height based on viewport, adjust 180px as needed for header/footer space */
+  overflow-y: auto; /* Enable vertical scrolling */
+  overflow-x: hidden; /* Hide horizontal overflow */
+  display: flex; /* Use flexbox to ensure content stretches/fills */
+  flex-direction: column; /* Stack children vertically */
+}
+
+/* Optional: Styles for the DiseaseInventoryChecker itself if you need to override internal padding/margin */
+.pharma-stock-planner-tab .epidemic-preparedness-container {
+  padding: 0; /* Remove default padding if set by the component's internal CSS */
+  margin: 0; /* Remove default margin */
+  flex-grow: 1; /* Allow the component to grow and fill available space */
+}
+
+/* Add a scrollbar styling (optional, for custom scrollbar look) */
+.pharma-stock-planner-tab::-webkit-scrollbar {
+  width: 10px;
+}
+
+.pharma-stock-planner-tab::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+.pharma-stock-planner-tab::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 10px;
+}
+
+.pharma-stock-planner-tab::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
